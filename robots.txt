@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trungtrumso.github.io/esim-check/sitemap.xml

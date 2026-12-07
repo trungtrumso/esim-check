@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does My Phone Support eSIM? Free eSIM Compatibility Checker (2026)</title>
+<meta name="description" content="Check in seconds whether your iPhone, Samsung, Google Pixel or other phone supports eSIM. Free, open-source eSIM compatibility list for travelers, updated for 2026.">
+<link rel="canonical" href="https://trungtrumso.github.io/esim-check/">
+<meta property="og:title" content="Does My Phone Support eSIM? — Free eSIM Checker">
+<meta property="og:description" content="Search 100+ phones and tablets. Find out if your device works with a travel eSIM before you fly.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='6' y='2' width='20' height='28' rx='4' fill='%230f766e'/><rect x='11' y='9' width='10' height='12' rx='2' fill='%23ccfbf1'/></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","name":"eSIM Compatibility Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free tool to check whether a phone or tablet supports eSIM."},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"How do I check if my phone supports eSIM?","acceptedAnswer":{"@type":"Answer","text":"Dial *#06#. If the screen shows an EID number (32 digits), your phone has an eSIM chip. On iPhone you can also go to Settings > General > About and look for 'Digital SIM' or 'Available SIM'."}},
+  {"@type":"Question","name":"Is my phone carrier-locked?","acceptedAnswer":{"@type":"Answer","text":"A travel eSIM only works on an unlocked phone. On iPhone, check Settings > General > About > Carrier Lock; it should say 'No SIM restrictions'. On Android, insert another carrier's SIM or ask your carrier."}},
+  {"@type":"Question","name":"Do phones bought in mainland China support eSIM?","acceptedAnswer":{"@type":"Answer","text":"Most iPhones and many Android phones sold in mainland China ship with dual physical SIM slots and no eSIM. Check your exact model with *#06#."}}
+ ]}
+]}
+</script>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--muted:#5b6170;--line:#e4e4e0;--accent:#0f766e;--accent-soft:#ccfbf1;--yes:#15803d;--warn:#b45309;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#eceef2;--muted:#9aa1ae;--line:#272b35;--accent:#2dd4bf;--accent-soft:#123b38;--yes:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 24px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:8px 0 12px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:18px;margin:0}
+.search{position:sticky;top:0;background:var(--bg);padding:16px 0 12px;z-index:5}
+.search input{width:100%;font:inherit;font-size:18px;padding:16px 18px;border:2px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink);outline:none}
+.search input:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.count{font-size:14px;color:var(--muted);margin:8px 0 0}
+#results{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+#results li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--yes);color:#fff;font-size:13px;display:grid;place-items:center;margin-top:2px}
+.dot.warn{background:var(--warn)}
+.name{font-weight:600}
+.brand{color:var(--muted);font-weight:400}
+.note{font-size:14px;color:var(--muted)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:20px;color:var(--muted)}
+.cta{margin:40px 0;padding:28px;border-radius:var(--radius);background:var(--accent-soft)}
+.cta h2{margin:0 0 6px;font-size:22px}
+.cta p{margin:0 0 14px}
+.btn{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+section{margin:44px 0}
+h2{font-size:24px;letter-spacing:-.01em}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:8px}
+summary{font-weight:600;cursor:pointer}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Free · Open source · No sign-up</div>
+  <h1>Does my phone support eSIM?</h1>
+  <p class="lead">Type your phone or tablet model to see if it works with a travel eSIM — before you land and find out the hard way.</p>
+</header>
+
+<div class="search" role="search">
+  <label for="q" class="visually-hidden" style="position:absolute;left:-9999px">Search your device</label>
+  <input id="q" type="search" placeholder="e.g. iPhone 13, Galaxy S23, Pixel 7…" autocomplete="off" autofocus>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count"></p>
+</div>
+
+<ul id="results" aria-live="polite"></ul>
+
+<div class="cta">
+  <h2>Your phone supports eSIM? Next: pick the right plan.</h2>
+  <p>Prices for the same country can differ 3–5× between providers. <a href="https://esim.sh/">eSIM.sh</a> compares travel eSIM plans side by side, so you can see price per GB, coverage and network before you buy.</p>
+  <a class="btn" href="https://esim.sh/">Compare travel eSIM plans →</a>
+</div>
+
+<section id="how-to-check">
+  <h2>How to check eSIM support on your own phone</h2>
+  <ol class="steps">
+    <li><strong>Dial <code>*#06#</code>.</strong> If you see an <strong>EID</strong> (a 32-digit number), your phone has an eSIM chip.</li>
+    <li><strong>iPhone:</strong> Settings → General → About. Look for <em>Digital SIM</em> or <em>Available SIM</em>.</li>
+    <li><strong>Android:</strong> Settings → Network &amp; internet → SIMs. If you see <em>Add eSIM</em> or <em>Download a SIM instead</em>, you're set.</li>
+    <li><strong>Check carrier lock.</strong> On iPhone: Settings → General → About → <em>Carrier Lock</em> should say “No SIM restrictions”. A locked phone can't use a travel eSIM from another provider.</li>
+  </ol>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>My model is in the list, but I can't add an eSIM. Why?</summary>
+    <p>Usually one of three reasons: the phone is carrier-locked, it's a regional variant without eSIM (common for mainland China models and some carrier-specific US/Japan models), or the carrier disabled eSIM in software. Dial <code>*#06#</code> — no EID means no eSIM hardware.</p></details>
+  <details><summary>Can I keep my home SIM and use a travel eSIM at the same time?</summary>
+    <p>Yes, on most dual-SIM phones. Keep your home line for calls and SMS (turn its data roaming off) and set the travel eSIM as your mobile data line.</p></details>
+  <details><summary>When should I install a travel eSIM?</summary>
+    <p>Install it before you leave, while you have Wi-Fi, but turn it on when you arrive. Most plans start counting days from the first connection abroad — check the plan details on <a href="https://esim.sh/">eSIM.sh</a> or with the provider.</p></details>
+  <details><summary>Is this list complete?</summary>
+    <p>No list is. It covers the most common phones and tablets as of 2026. If your model is missing or wrong, <a href="https://github.com/trungtrumso/esim-check/issues">open an issue</a> or send a pull request.</p></details>
+</section>
+
+<footer>
+  <p>Open-source eSIM compatibility list, maintained on <a href="https://github.com/trungtrumso/esim-check">GitHub</a>. Data is provided as-is; always confirm with <code>*#06#</code>.</p>
+  <p>Planning a trip? Compare eSIM data plans by country on <a href="https://esim.sh/">eSIM.sh</a>.</p>
+</footer>
+</div>
+
+<script>
+// "n" = note shown under the model; w:1 = show a warning dot (support varies by region/carrier)
+const DEVICES = {
+  "Apple iPhone": [
+    "iPhone XS","iPhone XS Max","iPhone XR","iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max","iPhone SE (2020)",
+    "iPhone 12 mini","iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max","iPhone 13 mini","iPhone 13","iPhone 13 Pro","iPhone 13 Pro Max","iPhone SE (2022)",
+    {m:"iPhone 14",n:"US models are eSIM-only (no physical SIM tray)."},{m:"iPhone 14 Plus",n:"US models are eSIM-only."},{m:"iPhone 14 Pro",n:"US models are eSIM-only."},{m:"iPhone 14 Pro Max",n:"US models are eSIM-only."},
+    "iPhone 15","iPhone 15 Plus","iPhone 15 Pro","iPhone 15 Pro Max",
+    "iPhone 16","iPhone 16 Plus","iPhone 16 Pro","iPhone 16 Pro Max","iPhone 16e",
+    "iPhone 17","iPhone 17 Pro","iPhone 17 Pro Max",{m:"iPhone Air",n:"eSIM-only in all regions."}
+  ],
+  "Apple iPad": [
+    "iPad Pro 11-inch (all generations, Cellular)","iPad Pro 12.9-inch (3rd gen and later, Cellular)","iPad Pro 13-inch (M4 and later, Cellular)",
+    "iPad Air (3rd gen and later, Cellular)","iPad (7th gen and later, Cellular)","iPad mini (5th gen and later, Cellular)"
+  ],
+  "Samsung": [
+    {m:"Galaxy S20 / S20+ / S20 Ultra",w:1,n:"Some US carrier variants lack eSIM."},{m:"Galaxy S21 / S21+ / S21 Ultra",w:1,n:"Some US carrier variants lack eSIM."},"Galaxy S21 FE",
+    "Galaxy S22 / S22+ / S22 Ultra","Galaxy S23 / S23+ / S23 Ultra","Galaxy S23 FE","Galaxy S24 / S24+ / S24 Ultra","Galaxy S24 FE",
+    "Galaxy S25 / S25+ / S25 Ultra","Galaxy S25 Edge",
+    "Galaxy Note20 / Note20 Ultra",
+    "Galaxy Z Fold","Galaxy Z Fold2","Galaxy Z Fold3","Galaxy Z Fold4","Galaxy Z Fold5","Galaxy Z Fold6","Galaxy Z Fold7",
+    "Galaxy Z Flip","Galaxy Z Flip3","Galaxy Z Flip4","Galaxy Z Flip5","Galaxy Z Flip6","Galaxy Z Flip7",
+    {m:"Galaxy A54 5G",w:1,n:"eSIM depends on region."},{m:"Galaxy A35 5G",w:1,n:"eSIM depends on region."},{m:"Galaxy A55 5G",w:1,n:"eSIM depends on region."},{m:"Galaxy A36 5G",w:1,n:"eSIM depends on region."},{m:"Galaxy A56 5G",w:1,n:"eSIM depends on region."}
+  ],
+  "Google Pixel": [
+    {m:"Pixel 3 / 3 XL",w:1,n:"Not supported on models bought in Japan or from some carriers."},{m:"Pixel 3a / 3a XL",w:1,n:"Not supported on models bought in Japan or from some carriers."},
+    "Pixel 4 / 4 XL","Pixel 4a","Pixel 4a 5G","Pixel 5","Pixel 5a","Pixel 6","Pixel 6 Pro","Pixel 6a",
+    "Pixel 7","Pixel 7 Pro","Pixel 7a","Pixel Fold","Pixel 8","Pixel 8 Pro","Pixel 8a",
+    "Pixel 9","Pixel 9 Pro","Pixel 9 Pro XL","Pixel 9 Pro Fold","Pixel 9a",
+    "Pixel 10","Pixel 10 Pro","Pixel 10 Pro XL","Pixel 10 Pro Fold"
+  ],
+  "Motorola": ["Razr (2019)","Razr 5G","Razr 40","Razr 40 Ultra",{m:"Edge 40",w:1,n:"eSIM depends on region."},{m:"Edge 40 Pro",w:1,n:"eSIM depends on region."}],
+  "Xiaomi": [{m:"Xiaomi 12T Pro",w:1,n:"Global version only."},{m:"Xiaomi 13 / 13 Pro / 13 Lite",w:1,n:"Global version only."},{m:"Xiaomi 13T / 13T Pro",w:1,n:"Global version only."},{m:"Xiaomi 14 / 14T / 14T Pro",w:1,n:"Global version only."}],
+  "OPPO": [{m:"Find X5 / X5 Pro",w:1,n:"Global version only."},{m:"Find N2 Flip",w:1,n:"Global version only."}],
+  "Huawei": [{m:"P40 / P40 Pro",w:1,n:"Not P40 Pro+. Global version only."},{m:"Mate 40 Pro",w:1,n:"Global version only."}],
+  "Sony": ["Xperia 10 III Lite","Xperia 10 IV","Xperia 10 V","Xperia 1 IV","Xperia 1 V","Xperia 5 IV"],
+  "Other": ["Fairphone 4","Fairphone 5","Honor Magic4 Pro","Honor Magic5 Pro","Rakuten Hand","Rakuten Hand 5G"]
+};
+
+const all = [];
+for (const [brand, list] of Object.entries(DEVICES))
+  for (const d of list) {
+    const o = typeof d === "string" ? {m:d} : d;
+    all.push({brand, model:o.m, note:o.n||"", warn:!!o.w, key:(brand+" "+o.m).toLowerCase().replace(/[^a-z0-9]+/g," ")});
+  }
+
+const q = document.getElementById("q"), out = document.getElementById("results"),
+      count = document.getElementById("count"), chips = document.getElementById("chips");
+let brandFilter = "";
+
+["All", ...Object.keys(DEVICES)].forEach(b => {
+  const c = document.createElement("button");
+  c.className = "chip"; c.textContent = b; c.setAttribute("aria-pressed", b === "All");
+  c.onclick = () => { brandFilter = b === "All" ? "" : b;
+    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c)); render(); };
+  chips.appendChild(c);
+});
+
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function render(){
+  const terms = q.value.toLowerCase().replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+  const hits = all.filter(d => (!brandFilter || d.brand === brandFilter) && terms.every(t => d.key.includes(t)));
+  out.innerHTML = "";
+  if (!hits.length) {
+    out.innerHTML = `<li class="empty">No match for “${esc(q.value)}”. That doesn't always mean no eSIM — dial <code>*#06#</code> and look for an EID, or <a href="https://github.com/trungtrumso/esim-check/issues">tell us your model</a>.</li>`;
+  } else {
+    for (const d of hits.slice(0, 80)) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="dot${d.warn?" warn":""}" aria-hidden="true">${d.warn?"!":"✓"}</span>
+        <div><div class="name">${esc(d.model)} <span class="brand">· ${esc(d.brand)}</span></div>
+        <div class="note">${d.warn?"Supports eSIM in most regions. ":"Supports eSIM. "}${esc(d.note)}</div></div>`;
+      out.appendChild(li);
+    }
+  }
+  count.textContent = `${hits.length} of ${all.length} devices`;
+}
+q.addEventListener("input", render);
+const p = new URLSearchParams(location.search).get("q"); if (p) q.value = p;
+render();
+</script>
+</body>
+</html>
